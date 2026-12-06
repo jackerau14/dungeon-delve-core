@@ -166,3 +166,18 @@ add_test(NAME build05_data_layer COMMAND build05_tests)
 # Optional release benchmark; not part of the graded tests.
 add_executable(build05_benchmark tests/build05_benchmark.cpp)
 target_link_libraries(build05_benchmark PRIVATE dd_engine)
+
+# Build 6: manually linked inventory, undo stack, turn queue and BST.
+add_library(dd_structures STATIC src/structures.cpp)
+target_include_directories(dd_structures PUBLIC include)
+target_link_libraries(dd_structures PUBLIC dd_sanitize_flags)
+
+add_executable(build06_demo src/build06_demo.cpp)
+target_link_libraries(build06_demo PRIVATE dd_structures dd_engine)
+
+add_executable(build06_tests tests/build06.cpp)
+target_link_libraries(build06_tests PRIVATE dd_structures dd_engine)
+add_test(NAME build06_structures COMMAND build06_tests)
+
+add_executable(build06_benchmark tests/build06_benchmark.cpp)
+target_link_libraries(build06_benchmark PRIVATE dd_structures)
