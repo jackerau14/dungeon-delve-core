@@ -1,3 +1,4 @@
+
 #include <cstdio>
 #include <cstring>
 #include <memory>
@@ -9,6 +10,7 @@ struct Rune {
     int charge;
 };
 
+// Creates a rune using a smart pointer.
 std::unique_ptr<Rune> make_rune(const char* name, int charge)
 {
     auto r = std::make_unique<Rune>();
@@ -20,26 +22,27 @@ std::unique_ptr<Rune> make_rune(const char* name, int charge)
     return r;
 }
 
-/* Returns the total charge of every rune. */
+// Returns the total charge of every rune.
 int total_charge(const std::vector<std::unique_ptr<Rune>>& satchel)
 {
     int total = 0;
 
-    for (size_t i = 0; i < satchel.size(); i++)
+    for (size_t i = 0; i < satchel.size(); i++) {
         total += satchel[i]->charge;
+    }
 
     return total;
 }
 
-/* Spends a rune's charge. */
-int spend_rune(Rune* r) // Non-owning pointer
+// Non-owning pointer: the satchel owns the rune.
+int spend_rune(Rune* r)
 {
     int spent = r->charge;
     r->charge = 0;
     return spent;
 }
 
-/* Builds the starting satchel. */
+// Builds the starting satchel.
 std::vector<std::unique_ptr<Rune>> build_satchel()
 {
     std::vector<std::unique_ptr<Rune>> satchel;
@@ -48,44 +51,48 @@ std::vector<std::unique_ptr<Rune>> build_satchel()
     satchel.push_back(make_rune("Frost", 8));
     satchel.push_back(make_rune("Gale", 15));
 
+    // Automatically destroyed when this function ends.
     auto spare = make_rune("Spare", 99);
     (void)spare;
 
     return satchel;
 }
 
-/* Finds the strongest rune. */
+// Returns a non-owning reference to a rune in the satchel.
 const Rune& strongest_rune(
     const std::vector<std::unique_ptr<Rune>>& satchel)
 {
     size_t best = 0;
 
     for (size_t i = 1; i < satchel.size(); i++) {
-        if (satchel[i]->charge > satchel[best]->charge)
+        if (satchel[i]->charge > satchel[best]->charge) {
             best = i;
+        }
     }
 
-    return *satchel[best]; // Non-owning reference
+    return *satchel[best];
 }
 
 int main()
 {
-    std::vector<std::unique_ptr<Rune>> satchel = build_satchel();
+    auto satchel = build_satchel();
 
     std::printf("runes in satchel ... %d\n", (int)satchel.size());
     std::printf("total charge ....... %d\n", total_charge(satchel));
 
-    const Rune& strongest = strongest_rune(satchel); // Non-owning reference
+    // Non-owning reference: valid while its rune remains alive.
+    const Rune& strongest = strongest_rune(satchel);
 
     std::printf("strongest rune ..... %s (%d)\n",
-                strongest.name, strongest.charge);
+        strongest.name, strongest.charge);
 
     std::printf("spent Ember ........ %d\n",
-                spend_rune(satchel[0].get()));
+        spend_rune(satchel[0].get()));
 
     std::printf("total charge ....... %d\n", total_charge(satchel));
 
-    // Smart pointers automatically delete the runes.
+    // All owned runes are destroyed automatically.
+    // Do not use 'strongest' after this point.
     satchel.clear();
 
     std::printf("satchel emptied.\n");
