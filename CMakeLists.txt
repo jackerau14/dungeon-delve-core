@@ -180,7 +180,7 @@ target_link_libraries(build06_tests PRIVATE dd_structures dd_engine)
 add_test(NAME build06_structures COMMAND build06_tests)
 
 add_executable(build06_benchmark tests/build06_benchmark.cpp)
-target_link_libraries(build06_benchmark PRIVATE dd_structures)
+target_link_libraries(build06_benchmark PRIVATE dd_structures dd_engine)
 
 # Build 7: engine-facing controller has no Windows, Tk or GUI dependencies.
 add_library(dd_front_end_model STATIC src/front_end_controller.cpp)
