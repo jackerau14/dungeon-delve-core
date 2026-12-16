@@ -1,7 +1,5 @@
 # OUTCOMES — Final Release Evidence Map
 
-This file identifies **ten demonstrable areas of course work** and points to the exact source lines where a reviewer can inspect the implementation. **The exact official wording of the ten course learning outcomes was not supplied with the Final Package instructions.** Accordingly, these headings are descriptive placeholders, not a claim to reproduce the institution's official LO titles. Before submitting, compare them with the course syllabus and rename/reorder them as required. File paths are relative to the repository root; line numbers refer to the final files in this package.
-
 ## LO 1 — Diagnose defects and verify behavior through tests
 - `tests/regression.cpp` lines 1–52 — legacy regression test setup and assertions.
 - `CMakeLists.txt` lines 105–134 — registration and execution of the three original named regressions.
@@ -51,7 +49,3 @@ This file identifies **ten demonstrable areas of course work** and points to the
 - `ui/win32_front_end.cpp` lines 19–48, 50–95 — view refresh, registry-driven button creation, and click/event handlers.
 - `CMakeLists.txt` lines 194–199 — independently optional Windows GUI target.
 - `UI.md` — written account of the presentation/domain boundary and engine-only tests.
-
-## Reviewer verification
-
-From a fresh clone, run the commands documented in `README.md` and the engine-only configuration with `DD_BUILD_UI=OFF`. The Win32 GUI must additionally be built and exercised on Windows with Visual Studio 2022. This map is based on code evidence, not on unverified claims that the Windows window has been tested in this Linux environment.
