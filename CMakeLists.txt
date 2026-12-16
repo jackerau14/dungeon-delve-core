@@ -181,3 +181,19 @@ add_test(NAME build06_structures COMMAND build06_tests)
 
 add_executable(build06_benchmark tests/build06_benchmark.cpp)
 target_link_libraries(build06_benchmark PRIVATE dd_structures)
+
+# Build 7: engine-facing controller has no Windows, Tk or GUI dependencies.
+add_library(dd_front_end_model STATIC src/front_end_controller.cpp)
+target_include_directories(dd_front_end_model PUBLIC include)
+target_link_libraries(dd_front_end_model PUBLIC dd_engine dd_sanitize_flags)
+
+add_executable(build07_tests tests/build07.cpp)
+target_link_libraries(build07_tests PRIVATE dd_front_end_model)
+add_test(NAME build07_front_end_model COMMAND build07_tests)
+
+# Optional native-Windows presentation. Turning this OFF removes the entire UI.
+option(DD_BUILD_UI "Build the optional Dungeon Delve Win32 front end" ${WIN32})
+if(DD_BUILD_UI AND WIN32)
+    add_executable(dungeon_delve_gui WIN32 ui/win32_front_end.cpp)
+    target_link_libraries(dungeon_delve_gui PRIVATE dd_front_end_model user32 gdi32)
+endif()
